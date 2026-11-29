@@ -14,25 +14,41 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"wheelgap","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, macOS, Windows","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Finds the Python dependencies that have no prebuilt wheel for a target platform, before the build does, and gives the upgrade that fixes each one.","url":"https://wheelgap.github.io/","codeRepository":"https://github.com/wheelgap/wheelgap","license":"https://opensource.org/licenses/MIT"}
 </script>
+<link rel="stylesheet" href="/brand.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
-  :root { --bg: #ffffff; --fg: #1b1f24; --muted: #57606a; --line: #d8dee4; --link: #0b5fbf; --code: #f3f5f7; }
-  @media (prefers-color-scheme: dark) { :root { --bg: #0f1115; --fg: #e6e8eb; --muted: #9aa4ae; --line: #2b313a; --link: #6cb0ff; --code: #1a1e25; } }
+  /* The colours and fonts every wheelgap site shares, light and dark, from brand.css. */
+  :root { --bg: var(--wg-bg); --fg: var(--wg-text); --muted: var(--wg-muted); --line: var(--wg-line); --link: var(--wg-accent); --code: var(--wg-surface); }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.55 var(--wg-sans); }
   main { max-width: 760px; margin: 0 auto; padding: 48px 16px 64px; }
   h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 12px; }
   h2 { font-size: 1.15rem; margin: 36px 0 8px; }
   p { margin: 0 0 14px; }
   .lede { color: var(--muted); font-size: 1.1rem; }
   a { color: var(--link); }
+  code, pre { font-family: var(--wg-mono); }
   pre { background: var(--code); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; overflow-x: auto; font-size: 0.95rem; }
   ul { padding-left: 20px; }
   li { margin: 0 0 10px; }
-  footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
 </style>
 </head>
 <body>
-<main>
+  <a class="wg-skip" href="#page_content">Skip to content</a>
+  <header class="wg-header">
+    <div class="wg-bar">
+      <a class="wg-brand" href="/" aria-label="wheelgap home"><svg class="wg-mark" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true" focusable="false"><path class="wg-mark-wheel" fill="#1f4e79" d="M56.72,18.85 A28,28 0 1 1 45.15,7.28 L39.98,16.99 A17,17 0 1 0 47.01,24.02 Z"/><path class="wg-mark-gap" fill="#f2a900" d="M50.86,6.99 A28,28 0 0 1 58.41,14.54 L49.29,20.69 A17,17 0 0 0 44.71,16.11 Z"/><circle class="wg-mark-wheel" fill="#1f4e79" cx="32" cy="32" r="6"/></svg><span>wheelgap</span></a>
+      <nav class="wg-nav" aria-label="wheelgap">
+        <a href="/tracker/check/">Check a repo</a>
+        <a href="/tracker/">Tracker</a>
+        <a href="/tracker/platforms/">Platforms</a>
+        <a href="/wheelgap/">Docs</a>
+        <a href="/wheels/">Gap wheels</a>
+        <a href="https://github.com/wheelgap/wheelgap">GitHub</a>
+      </nav>
+    </div>
+  </header>
+<main id="page_content">
   <h1>Find the Python dependencies with no prebuilt wheel for your platform, before your build does</h1>
   <p class="lede">Switching to an ARM image, Alpine, Windows on ARM, Python 3.15 or free-threaded 3.14t, and seeing <code>Failed building wheel</code>? wheelgap reads your lockfile and lists every package pip or uv would have to compile from source, or can't install at all, on the platforms you ship to. With <code>--fix</code> it gives the upgrade that has the wheel and the command to run.</p>
   <pre><code>uvx wheelgap -p 3.13 -t linux-aarch64,musl-aarch64 --fix</code></pre>
@@ -51,8 +67,21 @@
     <li><a href="https://wheelgap.github.io/wheelgap/reports/python-3-15/">What breaks when you install real Python projects on 3.15 (and 3.15t)</a></li>
     <li><a href="https://wheelgap.github.io/wheelgap/case-studies/">Case studies</a>: what wheelgap found in FastAPI, pydantic, Poetry, Streamlit, dlt and other projects.</li>
   </ul>
-
-  <footer><a href="https://github.com/wheelgap">github.com/wheelgap</a> · <a href="https://pypi.org/project/wheelgap/">PyPI</a> · <a href="/llms.txt">llms.txt</a></footer>
 </main>
+  <footer class="wg-footer">
+    <div class="wg-footer-inner">
+      <p><a href="https://github.com/wheelgap">github.com/wheelgap</a> · <a href="https://pypi.org/project/wheelgap/">PyPI</a> · <a href="/llms.txt">llms.txt</a></p>
+      <nav class="wg-footer-nav" aria-label="wheelgap sites">
+        <a class="wg-brand" href="/"><svg class="wg-mark" viewBox="0 0 64 64" width="20" height="20" aria-hidden="true" focusable="false"><path class="wg-mark-wheel" fill="#1f4e79" d="M56.72,18.85 A28,28 0 1 1 45.15,7.28 L39.98,16.99 A17,17 0 1 0 47.01,24.02 Z"/><path class="wg-mark-gap" fill="#f2a900" d="M50.86,6.99 A28,28 0 0 1 58.41,14.54 L49.29,20.69 A17,17 0 0 0 44.71,16.11 Z"/><circle class="wg-mark-wheel" fill="#1f4e79" cx="32" cy="32" r="6"/></svg><span>wheelgap</span></a>
+        <a href="/tracker/check/">Check a repo</a>
+        <a href="/tracker/">Tracker</a>
+        <a href="/tracker/platforms/">Platforms</a>
+        <a href="/wheelgap/">Docs</a>
+        <a href="/wheels/">Gap wheels</a>
+        <a href="https://github.com/wheelgap/wheelgap">GitHub</a>
+      </nav>
+      <p class="wg-footer-meta"><a href="https://github.com/wheelgap/wheelgap.github.io">Source on GitHub</a> · wheelgap is MIT licensed</p>
+    </div>
+  </footer>
 </body>
 </html>
