@@ -20,12 +20,14 @@
   /* The colours and fonts every wheelgap site shares, light and dark, from brand.css. */
   :root { --bg: var(--wg-bg); --fg: var(--wg-text); --muted: var(--wg-muted); --line: var(--wg-line); --link: var(--wg-accent); --code: var(--wg-surface); }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.55 var(--wg-sans); }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: var(--wg-text-size)/1.55 var(--wg-sans); }
   main { max-width: 760px; margin: 0 auto; padding: 48px 16px 64px; }
   h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 12px; }
   h2 { font-size: 1.15rem; margin: 36px 0 8px; }
   p { margin: 0 0 14px; }
   .lede { color: var(--muted); font-size: 1.1rem; }
+  /* Running text stops at a readable line length; the boxes and cards keep the column's full width. */
+  main > p, main > ul { max-width: var(--wg-measure); }
   a { color: var(--link); }
   code, pre { font-family: var(--wg-mono); }
   pre { background: var(--code); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; overflow-x: auto; font-size: 0.95rem; }
